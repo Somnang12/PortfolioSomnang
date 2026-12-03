@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Y Somnang – Web Developer</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Prevent theme flash on initial load -->
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("theme");
+      if (savedTheme) {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+    } catch {}
+  </script>
+</head>
+<body>
+  <!-- ========================================================================
+       Back to Top Markup 
+       ======================================================================== -->
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7" />
+    </svg>
+  </button>
+  <!-- ========================================================================
+       1. HERO FRAME & NAVIGATION
+       ======================================================================== -->
+  <div class="frame" id="top">
+    <header>
+      <a class="logo" href="#top">Somnang</a>
+
+      <nav aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#work">Projects</a>
+        <a href="#Certificates">Certificates</a>
+        <a href="#contact">Contact</a>
+
+        <button class="theme" id="theme" type="button" aria-label="Switch to light mode">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+          </svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <div class="left">
+        <p class="sm">Hello, I’m</p>
+        <h1>Y<br>Somnang</h1>
+
+        <ul class="social">
+          <li>
+            <a href="https://github.com/Somnang12" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />
+              </svg>
+            </a>
+          </li>
+
+          <li>
+            <a href="#contact" aria-label="Send a message">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m3 7 9 6 9-6" />
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="portrait">
+  <img class="img-night" src="img/photo2.png" alt="Portrait of Y Somnang" width="640" height="800">
+  <img class="img-normal" src="img/IMG_7033.png" alt="Portrait of Y Somnang" width="640" height="800">
+
+</div>
+
+      <div class="right">
+        <p class="sm">Creative</p>
+        <p class="role"><span class="grad">Web Developer</span><br>&amp; Programmer</p>
+      </div>
+
+      <a class="resume" href="#contact">Resume</a>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       2. MAIN CONTENT
+       ======================================================================== -->
+  <main>
+
+    <!-- Selected Projects -->
+    <section id="work">
+      <div class="wrap">
+        <h2>Selected projects</h2>
+
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button type="button" data-f="all" aria-pressed="true">All</button>
+          <button type="button" data-f="web" aria-pressed="false">Websites</button>
+          <button type="button" data-f="app" aria-pressed="false">Web apps</button>
+          <button type="button" data-f="tool" aria-pressed="false">UI kits</button>
+        </div>
+
+        <ul class="projects">
+          <li class="project" data-c="web">
+            <a href="#contact">
+              <div>
+                <h3>Harbor Bakery</h3>
+                <p>Online ordering site that cut phone orders by a third.</p>
+              </div>
+              <div class="meta">
+                <span>HTML, CSS, JavaScript</span>
+                <span>2026</span>
+              </div>
+            </a>
+          </li>
+
+          <li class="project" data-c="app">
+            <a href="#contact">
+              <div>
+                <h3>Tidewatch</h3>
+                <p>A tide and weather dashboard for local sailors, built to work offline.</p>
+              </div>
+              <div class="meta">
+                <span>JavaScript, PWA</span>
+                <span>2025</span>
+              </div>
+            </a>
+          </li>
+
+          <li class="project" data-c="tool">
+            <a href="#contact">
+              <div>
+                <h3>Pebble UI</h3>
+                <p>A reusable set of buttons, forms, modals and menus with keyboard support.</p>
+              </div>
+              <div class="meta">
+                <span>Components, CSS</span>
+                <span>2025</span>
+              </div>
+            </a>
+          </li>
+
+          <li class="project" data-c="web">
+            <a href="#contact">
+              <div>
+                <h3>Websicte Shoping</h3>
+                <p>Redesigned catalogue search, now readable with a screen reader.</p>
+              </div>
+              <div class="meta">
+                <span>Accessibility, CSS</span>
+                <span>2024</span>
+              </div>
+            </a>
+          </li>
+
+          <li class="project" data-c="app">
+            <a href="#contact">
+              <div>
+                <h3>Splitwise Lite</h3>
+                <p>A shared-expenses tracker for flatmates with instant balances.</p>
+              </div>
+              <div class="meta">
+                <span>JavaScript, API</span>
+                <span>2024</span>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- About & Skills -->
+    <section id="about">
+      <div class="wrap">
+        <h2>About</h2>
+
+        <div class="about">
+          <div>
+            <p>Dedicated and self-motivated Management Information Systems (MIS) student with a strong foundation in Web Development. Proficient in building backend services using Java (Spring Boot) and developing responsive user interfaces with HTML5, CSS3, and JavaScript. Experienced in creating practical solutions such as automated Telegram bots and dynamic web applications.</p>
+            <p>Eager to bring a fast-learning mindset, problem-solving skills, and technical enthusiasm to an internship role as a Web Developer to contribute to team success.</p>
+          </div>
+
+          <ul class="skills">
+            <li>
+              <b>skills</b>
+              <span>HTML, CSS, Pycharm, JavaScript, java, javaSpringBoot</span>
+            </li>
+            <li>
+              <b>Database</b>
+              <span>MySQL, PostgraSQL, Oracle, SQLServer, Access </span>
+            </li>
+            <li>
+              <b>Interaction</b>
+              <span>Animation, forms, keyboard support, accessibility</span>
+            </li>
+            <li>
+              <b>Tools</b>
+              <span>Git, GitHub, REST APIs</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="relevant" class="projects-section">
+    <div class="wrap">
+      <h2>Relevant projects</h2>
+
+      <ul class="rel">
+        <li class="rel-item">
+          <div class="rel-side">
+            <span>2026</span>
+            <span>Personal project</span>
+          </div>
+          <div class="rel-content">
+            <h3>Portfolio Website</h3>
+            <p>
+              The site you are looking at. A responsive, animated portfolio with a dark and light theme,
+              project filters, and a validated contact form.
+            </p>
+            <ul class="stack" aria-label="Technologies used">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+            </ul>
+            <a class="rel-link" href="ViewCode.html#code-portfolio" target="_blank" rel="noopener noreferrer">
+              View code <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </li>
+
+        <li class="rel-item">
+          <div class="rel-side">
+            <span>2025</span>
+            <span>Personal project</span>
+          </div>
+          <div class="rel-content">
+            <h3>Weather App</h3>
+            <p>
+              Search any city and see the current weather and a five-day forecast, with loading and error
+              states and a unit switch between °C and °F.
+            </p>
+            <ul class="stack" aria-label="Technologies used">
+              <li>JavaScript</li>
+              <li>REST API</li>
+              <li>CSS Grid</li>
+            </ul>
+            <a class="rel-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">
+              View code <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </li>
+
+        <li class="rel-item">
+          <div class="rel-side">
+            <span>2025</span>
+            <span>Personal project</span>
+          </div>
+          <div class="rel-content">
+            <h3>Task Manager</h3>
+            <p>
+              Add, edit, complete, and filter tasks. Tasks are saved in the browser, and everything works
+              with the keyboard.
+            </p>
+            <ul class="stack" aria-label="Technologies used">
+              <li>JavaScript</li>
+              <li>Local Storage</li>
+              <li>Accessibility</li>
+            </ul>
+            <a class="rel-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">
+              View code <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </li>
+        <!-- RELEVANT PROJECTS -->
+        <li class="rel-item">
+          <div class="rel-side">
+            <span>2024</span>
+            <span>Practice project</span>
+          </div>
+          <div class="rel-content">
+            <h3>Responsive Landing Page</h3>
+            <p>
+              A mobile-first landing page for a fictional product, built with Flexbox and Grid, with a pure
+              CSS menu and fast loading.
+            </p>
+            <ul class="stack" aria-label="Technologies used">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>Flexbox</li>
+            </ul>
+            <a class="rel-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">
+              View code <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Play a game: a box with a Play game button. The game opens inside the box. -->
+    <section id="game">
+      <div class="wrap">
+        <h2>Play a game</h2>
+
+        <div class="game-box" id="gameBox">
+          <div class="game-intro">
+            <span class="game-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M6 12h4M8 10v4"/><circle cx="15" cy="13" r=".8"/><circle cx="17.5" cy="11" r=".8"/><path d="M17.3 5H6.7a4 4 0 0 0-3.9 3.2l-1.3 6.6A3 3 0 0 0 4.4 18c.8 0 1.5-.4 2-1l1.3-1.7a2 2 0 0 1 1.6-.8h5.4a2 2 0 0 1 1.6.8L17.6 17c.5.6 1.2 1 2 1a3 3 0 0 0 2.9-3.2l-1.3-6.6A4 4 0 0 0 17.3 5z"/></svg>
+            </span>
+            <div class="game-text">
+              <h3>Snake</h3>
+              <p>Take a short break. Eat the food, grow longer and beat your best score.</p>
+            </div>
+            <button class="play-btn" id="playBtn" type="button" aria-expanded="false" aria-controls="gamePanel">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg>
+              <span class="play-lbl">Play game</span>
+            </button>
+          </div>
+
+          <div class="game-panel" id="gamePanel" inert>
+            <div>
+              <div class="sg">
+                <div class="sg-hud">
+                  <div class="sg-stat">Score<b class="sg-score">0</b></div>
+                  <div class="sg-stat">Best<b class="sg-best">0</b></div>
+                  <button class="sg-btn sg-alt sg-pause" type="button">Pause</button>
+                </div>
+                <div class="sg-board">
+                  <canvas aria-label="Snake game board"></canvas>
+                  <div class="sg-overlay" aria-live="polite">
+                    <h4 class="sg-title">Snake</h4>
+                    <p class="sg-text">Don’t hit the walls or yourself.</p>
+                    <button class="sg-btn sg-go" type="button">Start</button>
+                  </div>
+                </div>
+                <div class="sg-pad" aria-label="Direction buttons">
+                  <button class="u" type="button" aria-label="Up">↑</button>
+                  <button class="l" type="button" aria-label="Left">←</button>
+                  <button class="d" type="button" aria-label="Down">↓</button>
+                  <button class="r" type="button" aria-label="Right">→</button>
+                </div>
+                <p class="sg-tip">Arrow keys or WASD to move, Space to pause. On a phone, swipe on the board.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  <!-- ========================================================================
+       Certificates Section
+       ======================================================================== -->
+  <section id="Certificates" class="certs-section" >
+    <div class="wrap">
+      <h2>Certificates</h2>
+
+      <ul class="certs">
+        <li class="cert">
+          <article class="cert-card">
+            <span class="cert-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="9" r="6" />
+                <path d="M8.5 14.5 7 22l5-3 5 3-1.5-7.5" />
+              </svg>
+            </span>
+            <div>
+              <h3>Responsive Web Design</h3>
+              <p class="issuer">Web Academy</p>
+            </div>
+            <span class="cert-year">Completed 2025</span>
+          </article>
+        </li>
+
+        <li class="cert">
+          <article class="cert-card">
+            <span class="cert-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="9" r="6" />
+                <path d="M8.5 14.5 7 22l5-3 5 3-1.5-7.5" />
+              </svg>
+            </span>
+            <div>
+              <h3>JavaScript Essentials</h3>
+              <p class="issuer">Code School</p>
+            </div>
+            <span class="cert-year">Completed 2025</span>
+          </article>
+        </li>
+
+        <li class="cert">
+          <article class="cert-card">
+            <span class="cert-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="9" r="6" />
+                <path d="M8.5 14.5 7 22l5-3 5 3-1.5-7.5" />
+              </svg>
+            </span>
+            <div>
+              <h3>Git and GitHub Basics</h3>
+              <p class="issuer">Dev Institute</p>
+            </div>
+            <span class="cert-year">Completed 2024</span>
+          </article>
+        </li>
+
+        <li class="cert">
+          <article class="cert-card">
+            <span class="cert-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="9" r="6" />
+                <path d="M8.5 14.5 7 22l5-3 5 3-1.5-7.5" />
+              </svg>
+            </span>
+            <div>
+              <h3>Web Accessibility Basics</h3>
+              <p class="issuer">Learning Hub</p>
+            </div>
+            <span class="cert-year">Completed 2024</span>
+          </article>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+    <!-- Contact Form -->
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact">
+          <h2>Let’s work together</h2>
+
+          <form id="form" novalidate>
+            <label>
+              Name
+              <input id="n" name="name" autocomplete="name">
+              <span class="err" data-for="n"></span>
+            </label>
+
+            <label>
+              Email
+              <input id="e" name="email" type="email" autocomplete="email">
+              <span class="err" data-for="e"></span>
+            </label>
+
+            <label>
+              Project details
+              <textarea id="m" name="message"></textarea>
+              <span class="err" data-for="m"></span>
+            </label>
+
+            <button class="btn" type="submit">Send message</button>
+          </form>
+
+          <div class="ok" id="ok" role="status" hidden></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       3. FOOTER
+       ======================================================================== -->
+  <footer>
+    <div class="wrap">
+      © <span id="yr"></span> Y Somnang. Built with HTML, CSS and JavaScript.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

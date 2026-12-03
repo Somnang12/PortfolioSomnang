@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>View code – Y Somnang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Use the same dark/light theme the visitor chose on the main site -->
+  <script>
+    try {
+      var t = localStorage.getItem("theme");
+      if (t) document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
+</head>
+<body>
+
+  <header class="bar">
+    <a class="logo" href="index.html">Somnang</a>
+  </header>
+
+  <!-- ===== VIEW CODE PAGES: HTML (one article per project) ===== -->
+  <main class="codepage" id="codepage">
+
+    <!-- Portfolio Website Code -->
+    <article class="code-view" id="code-portfolio" hidden>
+      <div class="code-top">
+        <a class="back" href="index.html#relevant">← Back to projects</a>
+        <div class="picker">
+          <label for="pick-code-portfolio">Open script:</label>
+          <select class="pick" id="pick-code-portfolio">
+            <option value="code-portfolio" selected>Portfolio Website</option>
+            <option value="code-weather">Weather App</option>
+            <option value="code-tasks">Task Manager</option>
+            <option value="code-landing">Responsive Landing Page</option>
+          </select>
+        </div>
+      </div>
+      <h1>Portfolio Website</h1>
+      <p class="lead">The site you are looking at. This is the code that switches between the dark and light theme and remembers your choice.</p>
+      <ul class="stack">
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+      </ul>
+      <div class="code-head">
+        <span>JavaScript · script.js</span>
+        <span class="actions">
+          <button class="copy" type="button">Copy code</button>
+          <button class="toggle" type="button" aria-expanded="true">Close</button>
+        </span>
+      </div>
+      <div class="code-body">
+        <div>
+          <pre><code>const root = document.documentElement;
+const button = document.getElementById('theme');
+
+button.addEventListener('click', () => {
+  const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+  root.dataset.theme = next;
+  localStorage.setItem('theme', next);
+});</code></pre>
+        </div>
+      </div>
+    </article>
+
+    <!-- Weather App Code -->
+    <article class="code-view" id="code-weather" hidden>
+      <div class="code-top">
+        <a class="back" href="index.html#relevant">← Back to projects</a>
+        <div class="picker">
+          <label for="pick-code-weather">Open script:</label>
+          <select class="pick" id="pick-code-weather">
+            <option value="code-portfolio">Portfolio Website</option>
+            <option value="code-weather" selected>Weather App</option>
+            <option value="code-tasks">Task Manager</option>
+            <option value="code-landing">Responsive Landing Page</option>
+          </select>
+        </div>
+      </div>
+      <h1>Weather App</h1>
+      <p class="lead">Fetches the forecast for a city and handles errors. The address is an example, so replace it with the weather service you use.</p>
+      <ul class="stack">
+        <li>JavaScript</li>
+        <li>REST API</li>
+        <li>CSS Grid</li>
+      </ul>
+      <div class="code-head">
+        <span>JavaScript · weather.js</span>
+        <span class="actions">
+          <button class="copy" type="button">Copy code</button>
+          <button class="toggle" type="button" aria-expanded="true">Close</button>
+        </span>
+      </div>
+      <div class="code-body">
+        <div>
+          <pre><code>async function getWeather(city) {
+  const url = `https://api.example.com/forecast?city=${encodeURIComponent(city)}`;
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error('City not found');
+  }
+  return response.json();
+}</code></pre>
+        </div>
+      </div>
+    </article>
+
+    <!-- Task Manager Code -->
+    <article class="code-view" id="code-tasks" hidden>
+      <div class="code-top">
+        <a class="back" href="index.html#relevant">← Back to projects</a>
+        <div class="picker">
+          <label for="pick-code-tasks">Open script:</label>
+          <select class="pick" id="pick-code-tasks">
+            <option value="code-portfolio">Portfolio Website</option>
+            <option value="code-weather">Weather App</option>
+            <option value="code-tasks" selected>Task Manager</option>
+            <option value="code-landing">Responsive Landing Page</option>
+          </select>
+        </div>
+      </div>
+      <h1>Task Manager</h1>
+      <p class="lead">Adds a task and saves the whole list in the browser, so the tasks are still there after a refresh.</p>
+      <ul class="stack">
+        <li>JavaScript</li>
+        <li>Local Storage</li>
+        <li>Accessibility</li>
+      </ul>
+      <div class="code-head">
+        <span>JavaScript · tasks.js</span>
+        <span class="actions">
+          <button class="copy" type="button">Copy code</button>
+          <button class="toggle" type="button" aria-expanded="true">Close</button>
+        </span>
+      </div>
+      <div class="code-body">
+        <div>
+          <pre><code>const tasks = JSON.parse(localStorage.getItem('tasks') || '[]');
+
+function addTask(text) {
+  tasks.push({ id: Date.now(), text, done: false });
+  localStorage.setItem('tasks', JSON.stringify(tasks));
+  render();
+}</code></pre>
+        </div>
+      </div>
+    </article>
+
+    <!-- Responsive Landing Page Code -->
+    <article class="code-view" id="code-landing" hidden>
+      <div class="code-top">
+        <a class="back" href="index.html#relevant">← Back to projects</a>
+        <div class="picker">
+          <label for="pick-code-landing">Open script:</label>
+          <select class="pick" id="pick-code-landing">
+            <option value="code-portfolio">Portfolio Website</option>
+            <option value="code-weather">Weather App</option>
+            <option value="code-tasks">Task Manager</option>
+            <option value="code-landing" selected>Responsive Landing Page</option>
+          </select>
+        </div>
+      </div>
+      <h1>Responsive Landing Page</h1>
+      <p class="lead">A feature grid that fits as many columns as the screen allows, plus a rule that hides the menu on small screens.</p>
+      <ul class="stack">
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>Flexbox</li>
+      </ul>
+      <div class="code-head">
+        <span>CSS · style.css</span>
+        <span class="actions">
+          <button class="copy" type="button">Copy code</button>
+          <button class="toggle" type="button" aria-expanded="true">Close</button>
+        </span>
+      </div>
+      <div class="code-body">
+        <div>
+          <pre><code>.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.5rem;
+}
+
+@media (max-width: 700px) {
+  .menu { display: none; }
+}</code></pre>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <!-- ===== VIEW CODE PAGES: JavaScript ===== -->
+  <script>
+    (function() {
+      const views = document.querySelectorAll('.code-view');
+
+      // Show the page named in the address (ViewCode.html#code-tasks).
+      // If no hash is present, show the Weather App as a default.
+      function show() {
+        const hash = location.hash.slice(1);
+        let view = document.getElementById(hash);
+
+        // Fallback if hash is invalid or missing
+        if (!view || !view.classList.contains('code-view')) {
+          view = document.getElementById('code-weather');
+          // Optionally update URL to reflect fallback
+          // history.replaceState(null, null, '#code-weather');
+        }
+
+        views.forEach(function(v) {
+          v.hidden = v !== view;
+        });
+
+        const h1 = view.querySelector('h1');
+        if (h1) {
+          document.title = h1.textContent + ' code – Y Somnang';
+        }
+      }
+
+      window.addEventListener('hashchange', function() {
+        show();
+        window.scrollTo(0, 0);
+      });
+
+      // Initialize on load
+      show();
+
+      document.addEventListener('click', function(e) {
+        // --- Copy code ---
+        const b = e.target.closest('.copy');
+        if (b) {
+          const codeView = b.closest('.code-view');
+          if (codeView) {
+            const codeBlock = codeView.querySelector('code');
+            if (codeBlock) {
+              const text = codeBlock.textContent;
+              navigator.clipboard.writeText(text).then(function() {
+                // Success feedback
+                b.textContent = 'Copied';
+                b.style.borderColor = 'var(--p)';
+                b.style.color = 'var(--p)';
+                setTimeout(function() {
+                  b.textContent = 'Copy code';
+                  b.style.borderColor = ''; // Reverts to CSS var
+                  b.style.color = '';
+                }, 1800);
+              }, function() {
+                // Error fallback
+                b.textContent = 'Failed to copy';
+                setTimeout(function() {
+                  b.textContent = 'Copy code';
+                }, 1800);
+              });
+            }
+          }
+          return;
+        }
+
+        // --- Open / close the code box ---
+        const t = e.target.closest('.toggle');
+        if (t) {
+          const view = t.closest('.code-view');
+          if (view) {
+            const closed = view.classList.toggle('closed');
+            t.textContent = closed ? 'Open' : 'Close';
+            t.setAttribute('aria-expanded', String(!closed));
+            const codeBody = view.querySelector('.code-body');
+            if (codeBody) {
+              codeBody.inert = closed;
+            }
+          }
+        }
+      });
+
+      // --- Pick which script to open using the dropdown ---
+      document.addEventListener('change', function(e) {
+        if (e.target.classList.contains('pick')) {
+          location.hash = e.target.value;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
