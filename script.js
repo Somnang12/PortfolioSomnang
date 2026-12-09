@@ -833,4 +833,58 @@ document.addEventListener("change", (event) => {
 
   panelObserver.observe(panel, { attributes: true, attributeFilter: ["class"] });
 })();
+
+// Hamburger menu: opens and closes the menu on small screens
+(function () {
+  var btn = document.getElementById('menuBtn');
+  var nav = document.querySelector('header nav[aria-label="Main"]');
+
+  if (!btn || !nav) {
+    return;
+  }
+
+  if (!nav.id) {
+    nav.id = 'mainNav';
+  }
+
+  btn.setAttribute('aria-controls', nav.id);
+
+  function set(open) {
+    nav.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+
+  function isOpen() {
+    return nav.classList.contains('open');
+  }
+
+  btn.addEventListener('click', function () {
+    set(!isOpen());
+  });
+
+  // Choosing a link closes the menu
+  nav.addEventListener('click', function (e) {
+    if (e.target.closest('a')) {
+      set(false);
+    }
+  });
+
+  // Escape closes it and returns focus to the button
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && isOpen()) {
+      set(false);
+      btn.focus();
+    }
+  });
+
+  // Clicking outside closes it
+  document.addEventListener('click', function (e) {
+    if (isOpen() && !nav.contains(e.target) && !btn.contains(e.target)) {
+      set(false);
+    }
+  });
+})();
+
+
 })();

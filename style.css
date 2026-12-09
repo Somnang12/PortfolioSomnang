@@ -1779,4 +1779,272 @@ footer {
       }
     }
     
+    /* ===== Hamburger icon in the navbar (visible on every screen size) ===== */
+.frame header {
+  position: relative;
+}
+
+.bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.menu-btn {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.menu-btn:hover {
+  border-color: var(--p);
+}
+
+.bars {
+  position: relative;
+  display: block;
+  width: 1.2rem;
+  height: 0.95rem;
+}
+
+.bars i {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.bars i:nth-child(1) {
+  top: 0;
+}
+
+.bars i:nth-child(2) {
+  top: 50%;
+  margin-top: -1px;
+}
+
+.bars i:nth-child(3) {
+  bottom: 0;
+}
+
+.menu-btn[aria-expanded="true"] .bars i:nth-child(1) {
+  top: 50%;
+  margin-top: -1px;
+  transform: rotate(45deg);
+}
+
+.menu-btn[aria-expanded="true"] .bars i:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-btn[aria-expanded="true"] .bars i:nth-child(3) {
+  bottom: 50%;
+  margin-bottom: -1px;
+  transform: rotate(-45deg);
+}
+
+/* ===== Dropdown links under the icon ===== */
+.frame header nav {
+  position: absolute;
+  top: calc(100% - 0.5rem);
+  right: clamp(1.5rem, 5vw, 4rem);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.25rem;
+  width: min(18rem, calc(100% - 3rem));
+  padding: 0.5rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-0.5rem);
+}
+
+.frame header nav.open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.frame header nav a {
+  padding: 0.8rem 1rem;
+  border-radius: 0.7rem;
+}
+
+.frame header nav a:hover {
+  background: var(--card);
+}
+
+.frame header nav .theme,
+.frame header nav .lang {
+  align-self: flex-start;
+  margin: 0.25rem 1rem 0.5rem;
+}
+
+/* ===== Transitions ===== */
+@media (prefers-reduced-motion: no-preference) {
+  .bars i {
+    transition: transform 0.25s, opacity 0.2s, top 0.25s, bottom 0.25s, margin 0.25s;
+  }
+
+  .frame header nav {
+    transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+  }
+}
+.frame header{position:relative;z-index:20}
+/* ===== Contact details + Telegram button ===== */
+.contact-intro {
+  max-width: 36rem;
+  margin: -0.5rem 0 1.5rem;
+  color: var(--muted);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+  align-items: start;
+  gap: 2rem;
+}
+
+.contact-grid form {
+  max-width: none;
+}
+
+.info {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.info-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.info-card:hover {
+  border-color: var(--p);
+}
+
+.info-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 50%;
+  background: var(--btn);
+  color: #ffffff;
+}
+
+.info-icon svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.info-card small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+
+.info-card b {
+  display: block;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.btn-tg {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: 2rem;
+  background: #1779ab;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.btn-tg:hover {
+  background: #1e88bf;
+}
+
+.btn-tg svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ===== Responsive Breakpoints ===== */
+@media (max-width: 860px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .two {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Transitions ===== */
+@media (prefers-reduced-motion: no-preference) {
+  .info-card,
+  .btn-tg {
+    transition: border-color 0.2s, background 0.2s, transform 0.2s;
+  }
+
+  .info-card:hover,
+  .btn-tg:hover {
+    transform: translateY(-2px);
+  }
+}
+    
 }
