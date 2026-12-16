@@ -875,4 +875,41 @@
     el.style.setProperty("--d", `${i * 0.2}s`);
     io.observe(el);
   });
+
+  // Skills: groups fade in on scroll and the logo chips pop in one by one
+(function () {
+  var groups = document.querySelectorAll('.skill-group');
+
+  if (
+    !groups.length ||
+    !('IntersectionObserver' in window) ||
+    matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    return;
+  }
+
+  document.documentElement.classList.add('js-skills');
+
+  var io = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    },
+    { threshold: 0.2 }
+  );
+
+  groups.forEach(function (g) {
+    g.querySelectorAll('.skill-chips li').forEach(function (li, i) {
+      li.style.setProperty('--i', i);
+    });
+
+    io.observe(g);
+  });
+})();
+
+
 })();
