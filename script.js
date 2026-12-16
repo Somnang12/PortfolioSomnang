@@ -885,6 +885,56 @@ document.addEventListener("change", (event) => {
     }
   });
 })();
+// Education: show the school's initials if the logo file is missing, and fade the cards in
+    (function () {
+      // Logo fallback: if the image can't load, remove it so the initials badge shows
+      document.querySelectorAll('.edu-logo img').forEach(function (img) {
+        function hide() {
+          img.remove();
+        }
+
+        img.addEventListener('error', hide);
+
+        if (img.complete && img.naturalWidth === 0) {
+          hide();
+        }
+      });
+
+      // Animations on scroll
+      var items = document.querySelectorAll('.edu-item');
+      var list = document.querySelector('.edu-list');
+
+      if (
+        !items.length ||
+        !('IntersectionObserver' in window) ||
+        matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
+        return;
+      }
+
+      document.documentElement.classList.add('js-edu');
+
+      var io = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) {
+              e.target.classList.add('in');
+              io.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+
+      if (list) {
+        io.observe(list);
+      }
+
+      items.forEach(function (el, i) {
+        el.style.setProperty('--d', (i * 0.2) + 's');
+        io.observe(el);
+      });
+    })();
 
 
 })();
