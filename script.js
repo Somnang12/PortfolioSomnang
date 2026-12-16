@@ -82,33 +82,33 @@
   }
 })();
 
-
-/*  ========================================================================
-       Back to Top Behavior
-    ======================================================================== */
-    (() => {
-      const btn = document.getElementById('toTop');
-      if (!btn) return;
-
-      const scrollThreshold = 400;
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      const toggleVisibility = () => {
-        btn.classList.toggle('show', window.scrollY > scrollThreshold);
-      };
-
-      window.addEventListener('scroll', toggleVisibility, { passive: true });
-      toggleVisibility();
-
-      btn.addEventListener('click', () => {
-        window.scrollTo({
-          top: 0,
-          behavior: prefersReducedMotion ? 'auto' : 'smooth',
-        });
-      });
-    })();
 /* ==========================================================================
-   2. SCROLL REVEAL
+   2. BACK TO TOP
+   ========================================================================== */
+(() => {
+  const btn = document.getElementById("toTop");
+  if (!btn) return;
+
+  const scrollThreshold = 400;
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const toggleVisibility = () => {
+    btn.classList.toggle("show", window.scrollY > scrollThreshold);
+  };
+
+  window.addEventListener("scroll", toggleVisibility, { passive: true });
+  toggleVisibility();
+
+  btn.addEventListener("click", () => {
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+    });
+  });
+})();
+
+/* ==========================================================================
+   3. SCROLL REVEAL (SECTIONS, CARDS, .rel-item, .cert)
    ========================================================================== */
 (() => {
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -116,58 +116,34 @@
 
   document.documentElement.classList.add("js");
 
-  const targets = document.querySelectorAll(".wrap > h2, .filters, .project, .about > *, .contact");
+  const mainTargets = document.querySelectorAll(
+    ".wrap > h2, .filters, .project, .about > *, .contact, .rel-item, .cert"
+  );
+
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in");
-          observer.unobserve(entry.target);
-        }
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("in");
+        observer.unobserve(entry.target);
       });
     },
-    { threshold: 0.20 }
+    { threshold: 0.15 }
   );
 
-  targets.forEach((el, index) => {
+  mainTargets.forEach((el, index) => {
     el.classList.add("reveal");
     if (el.classList.contains("project")) {
       el.style.transitionDelay = `${(index % 2) * 0.12}s`;
+    } else if (el.classList.contains("cert")) {
+      el.style.transitionDelay = `${(index % 3) * 0.12}s`;
     }
     observer.observe(el);
   });
 })();
-/*  ========================================================================
-       Scroll Reveal Script
-    ======================================================================== */
-
-    (() => {
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (prefersReducedMotion || !('IntersectionObserver' in window)) return;
-
-      document.documentElement.classList.add('js');
-
-      const items = document.querySelectorAll('.rel-item');
-      const observer = new IntersectionObserver(
-        (entries, obs) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add('in');
-            obs.unobserve(entry.target);
-          });
-        },
-        { threshold: 0.15 }
-      );
-
-      items.forEach((item) => {
-        item.classList.add('reveal');
-        observer.observe(item);
-      });
-    })();
-  
 
 /* ==========================================================================
-   3. LIGHT / DARK THEME TOGGLE (DARK DEFAULT)
+   4. LIGHT / DARK THEME TOGGLE (DARK DEFAULT)
    ========================================================================== */
 (() => {
   const root = document.documentElement;
@@ -193,34 +169,10 @@
 
     syncAriaLabel();
   });
+})();
 
-  (() => {
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (prefersReducedMotion || !('IntersectionObserver' in window)) return;
-
-      document.documentElement.classList.add('js');
-
-      const cards = document.querySelectorAll('.cert');
-      const observer = new IntersectionObserver(
-        (entries, obs) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add('in');
-            obs.unobserve(entry.target);
-          });
-        },
-        { threshold: 0.15 }
-      );
-
-      cards.forEach((card, index) => {
-        card.classList.add('reveal');
-        card.style.transitionDelay = `${(index % 3) * 0.12}s`;
-        observer.observe(card);
-      });
-    })();
-
-    /* ==========================================================================
-   1. HASH ROUTING & COPY-TO-CLIPBOARD
+/* ==========================================================================
+   5. HASH ROUTING, COPY-TO-CLIPBOARD, CODE BOX & SCRIPT PICKER
    ========================================================================== */
 (() => {
   const siteSections = document.querySelectorAll(".frame, main");
@@ -252,7 +204,7 @@
       heading.setAttribute("tabindex", "-1");
       heading.focus({ preventScroll: true });
     } else {
-      document.title = "Y Somnang – UI Developer";
+      document.title = "Y Somnang – Web Developer";
       if (wasOpen) {
         const target = hashId && document.getElementById(hashId);
         if (target) {
@@ -271,54 +223,50 @@
 
   document.addEventListener("click", (event) => {
     const copyBtn = event.target.closest(".copy");
-    if (!copyBtn) return;
+    if (copyBtn) {
+      const codeEl = copyBtn.closest(".code-view")?.querySelector("code");
+      const text = codeEl ? codeEl.textContent : "";
 
-    const codeEl = copyBtn.closest(".code-view")?.querySelector("code");
-    const text = codeEl ? codeEl.textContent : "";
+      function finishCopy(copied) {
+        copyBtn.textContent = copied ? "Copied" : "Select and copy";
+        window.setTimeout(() => {
+          copyBtn.textContent = "Copy code";
+        }, 1800);
+      }
 
-    function finishCopy(copied) {
-      copyBtn.textContent = copied ? "Copied" : "Select and copy";
-      window.setTimeout(() => {
-        copyBtn.textContent = "Copy code";
-      }, 1800);
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => finishCopy(true),
+          () => finishCopy(false)
+        );
+      } else {
+        finishCopy(false);
+      }
+      return;
     }
 
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(text).then(
-        () => finishCopy(true),
-        () => finishCopy(false)
-      );
-    } else {
-      finishCopy(false);
+    const toggleBtn = event.target.closest(".toggle");
+    if (!toggleBtn) return;
+
+    const view = toggleBtn.closest(".code-view");
+    const codeBody = view?.querySelector(".code-body");
+    if (!view || !codeBody) return;
+
+    const isClosed = view.classList.toggle("closed");
+    toggleBtn.textContent = isClosed ? "Open" : "Close";
+    toggleBtn.setAttribute("aria-expanded", String(!isClosed));
+    codeBody.inert = isClosed;
+  });
+
+  document.addEventListener("change", (event) => {
+    if (event.target.classList.contains("pick")) {
+      location.hash = event.target.value;
     }
   });
 })();
 
 /* ==========================================================================
-   2. OPEN / CLOSE CODE BOX & SCRIPT PICKER
-   ========================================================================== */
-document.addEventListener("click", (event) => {
-  const toggleBtn = event.target.closest(".toggle");
-  if (!toggleBtn) return;
-
-  const view = toggleBtn.closest(".code-view");
-  const codeBody = view?.querySelector(".code-body");
-  if (!view || !codeBody) return;
-
-  const isClosed = view.classList.toggle("closed");
-  toggleBtn.textContent = isClosed ? "Open" : "Close";
-  toggleBtn.setAttribute("aria-expanded", String(!isClosed));
-  codeBody.inert = isClosed;
-});
-
-document.addEventListener("change", (event) => {
-  if (event.target.classList.contains("pick")) {
-    location.hash = event.target.value;
-  }
-});
-
-/* ==========================================================================
-   3. PLAY A GAME BOX — SNAKE GAME
+   6. PLAY A GAME BOX — SNAKE GAME
    ========================================================================== */
 (() => {
   const box = document.getElementById("gameBox");
@@ -674,7 +622,7 @@ document.addEventListener("change", (event) => {
 })();
 
 /* ==========================================================================
-   4. GAME BOX ANIMATIONS (WEB ANIMATIONS API)
+   7. GAME BOX ANIMATIONS (WEB ANIMATIONS API)
    ========================================================================== */
 (() => {
   const box = document.getElementById("gameBox");
@@ -690,7 +638,6 @@ document.addEventListener("change", (event) => {
   const innerWrap = panel.firstElementChild;
   const SPRING_EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
-  // Scroll-into-view reveal
   const entranceObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -721,7 +668,6 @@ document.addEventListener("change", (event) => {
   );
   entranceObserver.observe(box);
 
-  // Ambient controller float & button glow
   if (gameIcon) {
     gameIcon.animate(
       [
@@ -742,7 +688,6 @@ document.addEventListener("change", (event) => {
     { duration: 2800, iterations: Infinity, easing: "ease-in-out" }
   );
 
-  // Hover tilt & play icon nudge
   box.style.transformStyle = "preserve-3d";
   box.style.willChange = "transform";
 
@@ -806,7 +751,6 @@ document.addEventListener("change", (event) => {
     }
   });
 
-  // Panel open reveal
   const panelObserver = new MutationObserver(() => {
     if (!panel.classList.contains("open")) return;
 
@@ -834,107 +778,101 @@ document.addEventListener("change", (event) => {
   panelObserver.observe(panel, { attributes: true, attributeFilter: ["class"] });
 })();
 
-// Hamburger menu: opens and closes the menu on small screens
-(function () {
-  var btn = document.getElementById('menuBtn');
-  var nav = document.querySelector('header nav[aria-label="Main"]');
+/* ==========================================================================
+   8. HAMBURGER MENU
+   ========================================================================== */
+(() => {
+  const btn = document.getElementById("menuBtn");
+  const nav = document.querySelector('header nav[aria-label="Main"]');
 
-  if (!btn || !nav) {
-    return;
-  }
+  if (!btn || !nav) return;
 
   if (!nav.id) {
-    nav.id = 'mainNav';
+    nav.id = "mainNav";
   }
 
-  btn.setAttribute('aria-controls', nav.id);
+  btn.setAttribute("aria-controls", nav.id);
 
   function set(open) {
-    nav.classList.toggle('open', open);
-    btn.setAttribute('aria-expanded', String(open));
-    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    nav.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", String(open));
+    btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
   }
 
   function isOpen() {
-    return nav.classList.contains('open');
+    return nav.classList.contains("open");
   }
 
-  btn.addEventListener('click', function () {
+  btn.addEventListener("click", () => {
     set(!isOpen());
   });
 
-  // Choosing a link closes the menu
-  nav.addEventListener('click', function (e) {
-    if (e.target.closest('a')) {
+  nav.addEventListener("click", (event) => {
+    if (event.target.closest("a")) {
       set(false);
     }
   });
 
-  // Escape closes it and returns focus to the button
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && isOpen()) {
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && isOpen()) {
       set(false);
       btn.focus();
     }
   });
 
-  // Clicking outside closes it
-  document.addEventListener('click', function (e) {
-    if (isOpen() && !nav.contains(e.target) && !btn.contains(e.target)) {
+  document.addEventListener("click", (event) => {
+    if (isOpen() && !nav.contains(event.target) && !btn.contains(event.target)) {
       set(false);
     }
   });
 })();
-// Education: show the school's initials if the logo file is missing, and fade the cards in
-    (function () {
-      // Logo fallback: if the image can't load, remove it so the initials badge shows
-      document.querySelectorAll('.edu-logo img').forEach(function (img) {
-        function hide() {
-          img.remove();
-        }
 
-        img.addEventListener('error', hide);
+/* ==========================================================================
+   9. EDUCATION LOGO FALLBACK & SCROLL ANIMATION
+   ========================================================================== */
+(() => {
+  document.querySelectorAll(".edu-logo img").forEach((img) => {
+    function hide() {
+      img.remove();
+    }
 
-        if (img.complete && img.naturalWidth === 0) {
-          hide();
-        }
+    img.addEventListener("error", hide);
+
+    if (img.complete && img.naturalWidth === 0) {
+      hide();
+    }
+  });
+
+  const items = document.querySelectorAll(".edu-item");
+  const list = document.querySelector(".edu-list");
+
+  if (
+    !items.length ||
+    !("IntersectionObserver" in window) ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    return;
+  }
+
+  document.documentElement.classList.add("js-edu");
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("in");
+        io.unobserve(entry.target);
       });
+    },
+    { threshold: 0.15 }
+  );
 
-      // Animations on scroll
-      var items = document.querySelectorAll('.edu-item');
-      var list = document.querySelector('.edu-list');
+  if (list) {
+    io.observe(list);
+  }
 
-      if (
-        !items.length ||
-        !('IntersectionObserver' in window) ||
-        matchMedia('(prefers-reduced-motion: reduce)').matches
-      ) {
-        return;
-      }
-
-      document.documentElement.classList.add('js-edu');
-
-      var io = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (e) {
-            if (e.isIntersecting) {
-              e.target.classList.add('in');
-              io.unobserve(e.target);
-            }
-          });
-        },
-        { threshold: 0.15 }
-      );
-
-      if (list) {
-        io.observe(list);
-      }
-
-      items.forEach(function (el, i) {
-        el.style.setProperty('--d', (i * 0.2) + 's');
-        io.observe(el);
-      });
-    })();
-
-
+  items.forEach((el, i) => {
+    el.style.setProperty("--d", `${i * 0.2}s`);
+    io.observe(el);
+  });
 })();
