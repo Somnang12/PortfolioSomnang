@@ -910,6 +910,319 @@
     io.observe(g);
   });
 })();
+/**
+ * Memory Card Game
+ * Opens inside #memBox when the #memBtn trigger is clicked.
+ */
+(() => {
+  const box = document.getElementById('memBox');
+  if (!box) return;
+
+  // ---------------------------------------------------------------------------
+  // DOM References
+  // ---------------------------------------------------------------------------
+  const ui = {
+    panel: document.getElementById('memPanel'),
+    playBtn: document.getElementById('memBtn'),
+    playLabel: document.getElementById('memBtn')?.querySelector('.play-lbl'),
+    board: box.querySelector('.mg-board'),
+    moves: box.querySelector('.mg-moves'),
+    time: box.querySelector('.mg-time'),
+    best: box.querySelector('.mg-best'),
+    overlay: box.querySelector('.mg-overlay'),
+    overlayText: box.querySelector('.mg-text'),
+    restartBtn: box.querySelector('.mg-restart'),
+    playAgainBtn: box.querySelector('.mg-again'),
+  };
+
+  // ---------------------------------------------------------------------------
+  // Configuration
+  // ---------------------------------------------------------------------------
+  const STORAGE_KEY = 'memory-best';
+  const FLIP_DELAY_MS = 800;
+  const WIN_OVERLAY_DELAY_MS = 700;
+  const FOCUS_DELAY_MS = 120;
+
+  const CARDS = [
+    { key: 'html5',      name: 'HTML',        src: 'img/skills/html5.svg' },
+    { key: 'css3',       name: 'CSS',         src: 'img/skills/css3.svg' },
+    { key: 'javascript', name: 'JavaScript',  src: 'img/skills/javascript.svg' },
+    { key: 'java',       name: 'Java',        src: 'img/skills/java.svg' },
+    { key: 'spring',     name: 'Spring Boot', src: 'img/skills/spring.svg' },
+    { key: 'mysql',      name: 'MySQL',       src: 'img/skills/mysql.svg' },
+    { key: 'postgresql', name: 'PostgreSQL',  src: 'img/skills/postgresql.svg' },
+    { key: 'github',     name: 'GitHub',      src: 'img/skills/github.svg' },
+  ];
+
+  // ---------------------------------------------------------------------------
+  // Game State
+  // ---------------------------------------------------------------------------
+  const state = {
+    openCards: [],
+    isLocked: false,
+    moves: 0,
+    matches: 0,
+    seconds: 0,
+    timerId: null,
+    hasStarted: false,
+    hasWon: false,
+    bestScore: loadBestScore(),
+  };
+
+  ui.best.textContent = state.bestScore || '–';
+
+  // ---------------------------------------------------------------------------
+  // Utility Functions
+  // ---------------------------------------------------------------------------
+  function loadBestScore() {
+    try {
+      return Number(localStorage.getItem(STORAGE_KEY)) || 0;
+    } catch {
+      return 0;
+    }
+  }
+
+  function saveBestScore(score) {
+    try {
+      localStorage.setItem(STORAGE_KEY, String(score));
+    } catch {
+      // Ignore storage errors (e.g., private browsing)
+    }
+  }
+
+  function shuffle(array) {
+    const copy = [...array];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function focusFirstCard() {
+    const firstCard = ui.board.querySelector('.mg-card');
+    firstCard?.focus({ preventScroll: true });
+  }
+
+  function setCardAriaLabel(card, status) {
+    const number = card.dataset.index;
+    const name = card.dataset.name;
+
+    if (status === 'down') {
+      card.setAttribute('aria-label', `Card ${number}, face down`);
+    } else {
+      const stateText = status === 'matched' ? 'matched' : 'face up';
+      card.setAttribute('aria-label', `Card ${number}, ${name}, ${stateText}`);
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Timer Controls
+  // ---------------------------------------------------------------------------
+  function startTimer() {
+    if (state.timerId || state.hasWon) return;
+
+    state.timerId = setInterval(() => {
+      state.seconds += 1;
+      ui.time.textContent = `${state.seconds}s`;
+    }, 1000);
+  }
+
+  function stopTimer() {
+    clearInterval(state.timerId);
+    state.timerId = null;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Core Game Logic
+  // ---------------------------------------------------------------------------
+  function createCardElement(cardData, index) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'mg-card';
+    button.dataset.k = cardData.key;
+    button.dataset.name = cardData.name;
+    button.dataset.index = String(index + 1);
+    setCardAriaLabel(button, 'down');
+
+    button.innerHTML = `
+      <span class="mg-inner">
+        <span class="mg-face mg-back" aria-hidden="true">?</span>
+        <span class="mg-face mg-front" aria-hidden="true">
+          <img src="${cardData.src}" alt="" width="40" height="40">
+          <span>${cardData.name}</span>
+        </span>
+      </span>
+    `;
+
+    return button;
+  }
+
+  function resetGame() {
+    stopTimer();
+
+    Object.assign(state, {
+      openCards: [],
+      isLocked: false,
+      moves: 0,
+      matches: 0,
+      seconds: 0,
+      hasStarted: false,
+      hasWon: false,
+    });
+
+    ui.moves.textContent = '0';
+    ui.time.textContent = '0s';
+    ui.overlay.hidden = true;
+
+    const deck = shuffle([...CARDS, ...CARDS]);
+    const fragment = document.createDocumentFragment();
+
+    deck.forEach((cardData, index) => {
+      fragment.appendChild(createCardElement(cardData, index));
+    });
+
+    ui.board.replaceChildren(fragment);
+  }
+
+  function handleWin() {
+    state.hasWon = true;
+    stopTimer();
+
+    let message = `${state.moves} moves in ${state.seconds}s.`;
+
+    if (!state.bestScore || state.moves < state.bestScore) {
+      state.bestScore = state.moves;
+      ui.best.textContent = String(state.bestScore);
+      saveBestScore(state.bestScore);
+      message += ' New best!';
+    }
+
+    ui.overlayText.textContent = message;
+
+    setTimeout(() => {
+      ui.overlay.hidden = false;
+      ui.playAgainBtn?.focus({ preventScroll: true });
+    }, WIN_OVERLAY_DELAY_MS);
+  }
+
+  function checkForMatch() {
+    const [firstCard, secondCard] = state.openCards;
+    const isMatch = firstCard.dataset.k === secondCard.dataset.k;
+
+    if (isMatch) {
+      [firstCard, secondCard].forEach((card) => {
+        card.classList.remove('flipped');
+        card.classList.add('matched');
+        card.disabled = true;
+        setCardAriaLabel(card, 'matched');
+      });
+
+      state.openCards = [];
+      state.isLocked = false;
+      state.matches += 1;
+
+      if (state.matches === CARDS.length) {
+        handleWin();
+      }
+      return;
+    }
+
+    setTimeout(() => {
+      [firstCard, secondCard].forEach((card) => {
+        card.classList.remove('flipped');
+        setCardAriaLabel(card, 'down');
+      });
+
+      state.openCards = [];
+      state.isLocked = false;
+    }, FLIP_DELAY_MS);
+  }
+
+  function flipCard(card) {
+    const isInvalid =
+      state.isLocked ||
+      card.classList.contains('flipped') ||
+      card.classList.contains('matched');
+
+    if (isInvalid) return;
+
+    if (!state.hasStarted) {
+      state.hasStarted = true;
+      startTimer();
+    }
+
+    card.classList.add('flipped');
+    setCardAriaLabel(card, 'up');
+    state.openCards.push(card);
+
+    if (state.openCards.length < 2) return;
+
+    state.moves += 1;
+    ui.moves.textContent = String(state.moves);
+    state.isLocked = true;
+
+    checkForMatch();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Panel Toggle
+  // ---------------------------------------------------------------------------
+  function setPanelOpen(isOpen) {
+    ui.panel.classList.toggle('open', isOpen);
+    ui.panel.inert = !isOpen;
+    ui.playBtn.setAttribute('aria-expanded', String(isOpen));
+
+    if (ui.playLabel) {
+      ui.playLabel.textContent = isOpen ? 'Close game' : 'Play game';
+    }
+
+    if (!isOpen) {
+      stopTimer();
+      return;
+    }
+
+    if (state.hasStarted && !state.hasWon) {
+      startTimer();
+    }
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setTimeout(() => {
+      focusFirstCard();
+      box.scrollIntoView({
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        block: 'center',
+      });
+    }, FOCUS_DELAY_MS);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Event Listeners
+  // ---------------------------------------------------------------------------
+  ui.board.addEventListener('click', (event) => {
+    const card = event.target.closest('.mg-card');
+    if (card) flipCard(card);
+  });
+
+  ui.restartBtn?.addEventListener('click', () => {
+    resetGame();
+    if (ui.panel.classList.contains('open')) focusFirstCard();
+  });
+
+  ui.playAgainBtn?.addEventListener('click', () => {
+    resetGame();
+    focusFirstCard();
+  });
+
+  ui.playBtn?.addEventListener('click', () => {
+    const isCurrentlyOpen = ui.panel.classList.contains('open');
+    setPanelOpen(!isCurrentlyOpen);
+  });
+
+  // Initialize game on load
+  resetGame();
+})();
+
 
 
 })();
